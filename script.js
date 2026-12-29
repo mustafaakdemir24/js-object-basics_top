@@ -1,20 +1,16 @@
-let data = 42;
-// dataCopy will store a copy of what date contains, so a copy of 42
-let dataCopy = data;
+const increaseCounterObject = (objectCounter) => {
+  objectCounter.count += 1;
+};
 
-// which means that making changes to dataCopy won't affect data
-dataCopy = 43;
+const increaseCounterPrimitive = (primitiveCounter) => {
+  primitiveCounter += 1;
+};
 
-console.log(data); // 42
-console.log(dataCopy); // 43
+const object = { count: 0 };
+let primitive = 0;
 
-// obj contains a reference to the object we define on the right side
-const obj = { data: 42 };
-// objCopy will contain a reference to the object referenced by obj
-const objCopy = obj;
+increaseCounterObject(object);
+increaseCounterPrimitive(primitive);
 
-// making changes to objCopy will make changes to the object that it refers to
-objCopy.data = 43;
-
-console.log(obj); // { data: 43 }
-console.log(objCopy); // { data: 43 }
+console.log(object.count);
+console.log(primitive);
